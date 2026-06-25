@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FoodChain — Smart Food Delivery & Restaurant Logistics System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================
+   FOODCHAIN — SIMPLE EXPLAIN-FRIENDLY FRONTEND
+   Goal: easy to read out loud, easy to point at, no clutter.
+   ========================================================== */
+
+:root{
+  --bg:        #FAFAF7;
+  --card:      #FFFFFF;
+  --border:    #E3E1DA;
+  --text:      #25272B;
+  --text-soft: #6B6F76;
+  --orange:    #FF7A33;
+  --orange-bg: #FFF1E6;
+  --green:     #1FA97B;
+  --green-bg:  #E9F8F1;
+  --blue:      #2D6CDF;
+  --blue-bg:   #EAF1FD;
+  --code-bg:   #1E2024;
+  --code-text: #D8DCE2;
+
+  --font-head: 'Poppins', sans-serif;
+  --font-body: 'Poppins', sans-serif;
+  --font-code: 'Source Code Pro', monospace;
+}
+
+*{ box-sizing: border-box; }
+html, body{ margin:0; padding:0; }
+body{
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  line-height: 1.55;
+}
+
+/* ---------------- Header ---------------- */
+.site-header{
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  padding: 22px 24px;
+}
+.header-inner{
+  max-width: 880px;
+  margin: 0 auto;
+  display:flex;
+  align-items:center;
+  gap: 16px;
+}
+.logo{
+  width: 46px; height: 46px;
+  border-radius: 12px;
+  background: var(--orange);
+  color: #fff;
+  display:flex; align-items:center; justify-content:center;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.header-text h1{
+  margin: 0;
+  font-family: var(--font-head);
+  font-size: 22px;
+  font-weight: 700;
+}
+.header-text p{
+  margin: 3px 0 0;
+  font-size: 13.5px;
+  color: var(--text-soft);
+}
+
+/* ---------------- Intro note ---------------- */
+.intro{
+  max-width: 880px;
+  margin: 22px auto 0;
+  padding: 0 24px;
+}
+.intro-box{
+  background: var(--blue-bg);
+  border: 1px solid #CFE0F8;
+  border-radius: 12px;
+  padding: 16px 18px;
+  font-size: 14px;
+  color: #1E3A6B;
+}
+.intro-box b{ color: #14264a; }
+
+/* ---------------- Main list ---------------- */
+.main-wrap{
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 22px 24px 70px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card{
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.card-head{
+  display:flex;
+  align-items:center;
+  gap: 14px;
+  padding: 16px 18px;
+  cursor: pointer;
+  background: var(--card);
+  border: none;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+}
+.card-head:hover{ background: #FCFAF6; }
+
+.num-badge{
+  width: 34px; height: 34px;
+  border-radius: 9px;
+  background: var(--orange-bg);
+  color: var(--orange);
+  display:flex; align-items:center; justify-content:center;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+.card.open .num-badge{
+  background: var(--orange);
+  color: #fff;
+}
+
+.card-titles{ flex: 1; min-width:0; }
+.card-title{
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 15.5px;
+  margin: 0;
+}
+.card-sub{
+  font-size: 12.5px;
+  color: var(--text-soft);
+  margin: 2px 0 0;
+}
+
+.chevron{
+  width: 20px; height: 20px;
+  flex-shrink: 0;
+  color: var(--text-soft);
+  transition: transform 0.2s ease;
+}
+.card.open .chevron{ transform: rotate(180deg); }
+
+.card-body{
+  display: none;
+  padding: 4px 18px 20px;
+  border-top: 1px solid var(--border);
+}
+.card.open .card-body{ display: block; padding-top: 16px; }
+
+/* ---------------- Explain line ---------------- */
+.explain{
+  background: var(--green-bg);
+  border: 1px solid #C8EEDE;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 13.5px;
+  color: #105C42;
+  margin-bottom: 16px;
+}
+.explain b{ color: #073d2c; }
+
+/* ---------------- form bits ---------------- */
+.row{
+  display:flex; gap: 12px; flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.field{
+  display:flex; flex-direction: column; gap: 5px;
+  flex: 1 1 160px;
+}
+.field label{
+  font-size: 12px;
+  color: var(--text-soft);
+  font-weight: 500;
+}
+.field input{
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 11px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--text);
+  background: #fff;
+  outline: none;
+}
+.field input:focus{ border-color: var(--orange); }
+
+.btn{
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 13.5px;
+  border: none;
+  border-radius: 9px;
+  padding: 10px 18px;
+  cursor: pointer;
+  background: var(--orange);
+  color: #fff;
+}
+.btn:hover{ background: #E96A28; }
+.btn.secondary{
+  background: #fff;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+.btn.secondary:hover{ background: #F5F3EE; }
+.btn-row{ display:flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+
+.dyn-rows{ display:flex; flex-direction:column; gap: 8px; margin-bottom: 12px; }
+.dyn-row{ display:flex; align-items:center; gap: 8px; flex-wrap: wrap; }
+.dyn-row .tagnum{ font-size: 12.5px; color: var(--text-soft); width: 60px; flex-shrink:0; }
+.dyn-row input{
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 7px 9px;
+  font-size: 13.5px;
+  font-family: var(--font-body);
+  width: 100px;
+}
+
+/* ---------------- output box ---------------- */
+.result{
+  background: var(--code-bg);
+  color: var(--code-text);
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-family: var(--font-code);
+  font-size: 13px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.result .hi{ color: #FFB07A; font-weight: 600; }
+.result .ok{ color: #6FE3B6; font-weight: 600; }
+.result .dim{ color: #9099A6; }
+.result-empty{ color: #7C828C; }
+
+/* ---------------- simple table ---------------- */
+table.simple{
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  margin-bottom: 14px;
+}
+table.simple th{
+  text-align: left;
+  font-size: 12px;
+  color: var(--text-soft);
+  font-weight: 600;
+  padding: 8px 10px;
+  border-bottom: 2px solid var(--border);
+}
+table.simple td{
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--border);
+}
+.status{
+  font-size: 12px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+.status.avail{ background: var(--green-bg); color: var(--green); }
+.status.busy{ background: var(--orange-bg); color: var(--orange); }
+
+/* ---------------- stat strip ---------------- */
+.stats{
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px,1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.stat{
+  background: #FAFAF7;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+.stat-label{ font-size: 11.5px; color: var(--text-soft); margin: 0 0 4px; }
+.stat-num{ font-family: var(--font-head); font-size: 19px; font-weight: 700; margin:0; }
+.stat-num.orange{ color: var(--orange); }
+.stat-num.green{ color: var(--green); }
+
+/* ---------------- simple bar chart ---------------- */
+.bar-line{ display:grid; grid-template-columns: 42px 1fr 80px; align-items:center; gap: 10px; margin-bottom: 8px; }
+.bar-day{ font-size: 13px; color: var(--text-soft); }
+.bar-track{ background:#F1EFE9; border-radius: 6px; height: 14px; overflow:hidden; }
+.bar-fill{ height:100%; background: var(--orange); border-radius:6px; width:0%; transition: width 0.8s ease; }
+.bar-amt{ font-size: 12.5px; text-align:right; color: var(--text); }
+
+/* ---------------- simple network diagram ---------------- */
+.net-wrap{ text-align:center; margin-bottom: 14px; }
+.net-wrap svg{ max-width: 360px; width: 100%; }
+.node-circle{ transition: fill 0.3s ease; }
+.legend{ display:flex; gap:14px; justify-content:center; font-size: 12px; color: var(--text-soft); margin-top: 8px; flex-wrap: wrap; }
+.legend span{ display:flex; align-items:center; gap:5px; }
+.dot{ width:9px; height:9px; border-radius:50%; display:inline-block; }
+
+.hint{ font-size: 13px; color: var(--text-soft); margin: 0 0 14px; }
+.hint code{ background: #F1EFE9; padding: 1px 6px; border-radius: 5px; font-family: var(--font-code); font-size: 12px; }
+
+footer{
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-soft);
+  padding: 20px 24px 40px;
+}
+
+@media (max-width: 560px){
+  .card-title{ font-size: 14.5px; }
+  .stats{ grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo">FC</div>
+    <div class="header-text">
+      <h1>FoodChain</h1>
+      <p>Smart Food Delivery &amp; Restaurant Logistics Optimization System</p>
+    </div>
+  </div>
+</header>
+
+<div class="intro">
+  <div class="intro-box">
+    This is a simple demo of the project. Click any item below to open it, read the
+    <b>green note</b> for what it does, and try it. Each one uses a real data structure
+    or algorithm from the project — nothing here is just for show.
+  </div>
+</div>
+
+<div class="main-wrap" id="mainWrap">
+  <!-- cards injected by JS -->
+</div>
+
+<footer>
+  FoodChain — built with Trees, Graphs, Shortest Path, Sorting and Greedy/DP algorithms.
+</footer>
+
+<script>
+/* ===========================================================================
+   Same underlying logic as the original Java console program — just shown
+   through a simpler, plain-language interface.
+   =========================================================================== */
+
+/* ---- BST (Restaurant indexing) ---- */
+class BSTNode{ constructor(r){ this.data=r; this.left=null; this.right=null; } }
+class BSTRestaurant{
+  constructor(){ this.root=null; }
+  insert(node, r){
+    if(node===null) return new BSTNode(r);
+    if(r.id < node.data.id) node.left = this.insert(node.left, r);
+    else node.right = this.insert(node.right, r);
+    return node;
+  }
+  inorder(node, out){
+    if(node!==null){ this.inorder(node.left,out); out.push(node.data); this.inorder(node.right,out); }
+  }
+}
+class Restaurant{
+  constructor(id,name,rating){ this.id=id; this.name=name; this.rating=rating; }
+}
+const bst = new BSTRestaurant();
+
+/* ---- Segment Tree (order analytics range sum) ---- */
+class SegmentTree{
+  constructor(arr){ this.n=arr.length; this.tree=new Array(4*this.n).fill(0); this.build(arr,0,0,this.n-1); }
+  build(arr,node,start,end){
+    if(start===end){ this.tree[node]=arr[start]; }
+    else{
+      const mid=Math.floor((start+end)/2);
+      this.build(arr,2*node+1,start,mid);
+      this.build(arr,2*node+2,mid+1,end);
+      this.tree[node]=this.tree[2*node+1]+this.tree[2*node+2];
+    }
+  }
+  query(node,start,end,l,r){
+    if(r<start||l>end) return 0;
+    if(l<=start && end<=r) return this.tree[node];
+    const mid=Math.floor((start+end)/2);
+    return this.query(2*node+1,start,mid,l,r)+this.query(2*node+2,mid+1,end,l,r);
+  }
+}
+
+/* ---- Delivery Graph + BFS ---- */
+class DeliveryGraph{
+  constructor(v){ this.V=v; this.adj=Array.from({length:v},()=>[]); }
+  addEdge(v,w){ this.adj[v].push(w); this.adj[w].push(v); }
+  BFS(s){
+    const visited=new Array(this.V).fill(false);
+    const queue=[s]; visited[s]=true; const order=[];
+    while(queue.length){
+      const node=queue.shift(); order.push(node);
+      for(const n of this.adj[node]) if(!visited[n]){ visited[n]=true; queue.push(n); }
+    }
+    return order;
+  }
+}
+const graph = new DeliveryGraph(5);
+graph.addEdge(0,1); graph.addEdge(0,2); graph.addEdge(1,3); graph.addEdge(2,4);
+
+/* ---- Dijkstra (fastest routes) ---- */
+class Dijkstra{
+  constructor(){ this.V=5; }
+  minDistance(dist,visited){
+    let min=Infinity,minIndex=-1;
+    for(let i=0;i<this.V;i++) if(!visited[i] && dist[i]<=min){ min=dist[i]; minIndex=i; }
+    return minIndex;
+  }
+  shortestPath(mat,src){
+    const dist=new Array(this.V).fill(Infinity);
+    const visited=new Array(this.V).fill(false);
+    dist[src]=0;
+    for(let count=0;count<this.V-1;count++){
+      const u=this.minDistance(dist,visited);
+      visited[u]=true;
+      for(let v=0;v<this.V;v++)
+        if(!visited[v] && mat[u][v]!==0 && dist[u]+mat[u][v]<dist[v]) dist[v]=dist[u]+mat[u][v];
+    }
+    return dist;
+  }
+}
+const DIJKSTRA_MATRIX = [
+  [0,2,4,0,0],
+  [2,0,1,7,0],
+  [4,1,0,3,5],
+  [0,7,3,0,2],
+  [0,0,5,2,0]
+];
+
+/* ---- 0/1 Knapsack (profit optimization) ---- */
+class ZeroOneKnapsack{
+  knapsack(W,wt,val,n){
+    const K=Array.from({length:n+1},()=>new Array(W+1).fill(0));
+    for(let i=0;i<=n;i++)
+      for(let w=0;w<=W;w++){
+        if(i===0||w===0) K[i][w]=0;
+        else if(wt[i-1]<=w) K[i][w]=Math.max(val[i-1]+K[i-1][w-wt[i-1]], K[i-1][w]);
+        else K[i][w]=K[i-1][w];
+      }
+    return K[n][W];
+  }
+}
+
+function esc(s){ return String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+/* =========================================================
+   Card definitions
+   ========================================================= */
+const CARDS = [
+  { id:1, title:'Add Restaurant', sub:'Trees — Binary Search Tree' },
+  { id:2, title:'View Restaurants', sub:'Trees — Sorted Traversal' },
+  { id:3, title:'Order Analytics', sub:'Segment Tree — Range Query' },
+  { id:4, title:'Delivery Network', sub:'Graph — BFS Traversal' },
+  { id:5, title:'Route Optimization', sub:'Dijkstra — Shortest Path' },
+  { id:6, title:'Profit Optimization', sub:'0/1 Knapsack — Dynamic Programming' },
+  { id:7, title:'Daily Summary Report', sub:'Overview of today\'s operations' },
+  { id:8, title:'Customer Satisfaction', sub:'Customer experience metrics' },
+  { id:9, title:'Delivery Partner Info', sub:'Who is available right now' },
+  { id:10, title:'Peak Hour Analysis', sub:'When orders come in the most' },
+  { id:11, title:'Revenue Graph', sub:'This week\'s earnings, day by day' },
+  { id:12, title:'Exit', sub:'End of demo' },
+];
+
+function buildCards(){
+  const wrap = document.getElementById('mainWrap');
+  wrap.innerHTML = CARDS.map(c => `
+    <div class="card" id="card-${c.id}">
+      <button class="card-head" data-id="${c.id}">
+        <span class="num-badge">${c.id}</span>
+        <span class="card-titles">
+          <p class="card-title">${c.title}</p>
+          <p class="card-sub">${c.sub}</p>
+        </span>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <div class="card-body" id="body-${c.id}"></div>
+    </div>
+  `).join('');
+
+  wrap.querySelectorAll('.card-head').forEach(btn => {
+    btn.addEventListener('click', () => toggleCard(Number(btn.dataset.id)));
+  });
+}
+
+function toggleCard(id){
+  const card = document.getElementById(`card-${id}`);
+  const wasOpen = card.classList.contains('open');
+
+  // close all others (accordion style, simpler to follow while presenting)
+  document.querySelectorAll('.card').forEach(c => c.classList.remove('open'));
+
+  if(!wasOpen){
+    card.classList.add('open');
+    const body = document.getElementById(`body-${id}`);
+    if(!body.dataset.loaded){
+      body.innerHTML = CONTENT[id]();
+      body.dataset.loaded = '1';
+      wireUp(id);
+    }
+    card.scrollIntoView({ behavior:'smooth', block:'start' });
+  }
+}
+
+/* =========================================================
+   Content + wiring per card
+   ========================================================= */
+const CONTENT = {
+
+  1: () => `
+    <div class="explain"><b>What this does:</b> Adds a restaurant into a Binary Search Tree (BST), using the Restaurant ID as the key. This keeps restaurants organized so they can be searched and listed quickly.</div>
+    <div class="row">
+      <div class="field"><label>Restaurant ID</label><input type="number" id="rId" placeholder="e.g. 101"></div>
+      <div class="field"><label>Restaurant Name</label><input type="text" id="rName" placeholder="e.g. Pizza Hub"></div>
+      <div class="field"><label>Rating (0-5)</label><input type="number" step="0.1" id="rRating" placeholder="e.g. 4.5"></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn" id="addBtn">Add Restaurant</button>
+      <button class="btn secondary" id="goView">Go to View Restaurants</button>
+    </div>
+    <div class="result" id="addResult"><span class="result-empty">No restaurant added yet.</span></div>
+  `,
+
+  2: () => `
+    <div class="explain"><b>What this does:</b> Walks through the BST in sorted order (in-order traversal). No matter the order they were added, the output always comes out sorted by Restaurant ID.</div>
+    <div id="viewArea"></div>
+  `,
+
+  3: () => `
+    <div class="explain"><b>What this does:</b> Builds a Segment Tree from daily order counts, then quickly adds up the total orders between any two days — without re-adding every number one by one.</div>
+    <div class="row">
+      <div class="field" style="max-width:140px;"><label>Number of Days</label><input type="number" id="oaDays" value="7" min="1" max="14"></div>
+      <div class="field" style="align-self:flex-end; flex:0;"><button class="btn secondary" id="oaGen">Set Up Days</button></div>
+    </div>
+    <div class="dyn-rows" id="oaRows"></div>
+    <div class="row">
+      <div class="field" style="max-width:120px;"><label>Start Day</label><input type="number" id="oaStart" value="1" min="1"></div>
+      <div class="field" style="max-width:120px;"><label>End Day</label><input type="number" id="oaEnd" value="3" min="1"></div>
+      <div class="field" style="align-self:flex-end; flex:0;"><button class="btn" id="oaRun">Get Total Orders</button></div>
+    </div>
+    <div class="result" id="oaResult"><span class="result-empty">Set the days, then run a query.</span></div>
+  `,
+
+  4: () => `
+    <div class="explain"><b>What this does:</b> Shows the delivery network as a graph. BFS (Breadth-First Search) starts from a hub and visits every connected point step by step — useful for finding the nearest delivery partners.</div>
+    <div class="net-wrap">
+      <svg viewBox="0 0 360 170">
+        <line x1="60" y1="50" x2="180" y2="30" stroke="#E3E1DA" stroke-width="2"/>
+        <line x1="60" y1="50" x2="180" y2="130" stroke="#E3E1DA" stroke-width="2"/>
+        <line x1="180" y1="30" x2="300" y2="50" stroke="#E3E1DA" stroke-width="2"/>
+        <line x1="180" y1="130" x2="300" y2="130" stroke="#E3E1DA" stroke-width="2"/>
+        <g id="n0"><circle class="node-circle" cx="60" cy="50" r="18" fill="#fff" stroke="#6B6F76" stroke-width="2"/><text x="60" y="55" text-anchor="middle" font-family="Poppins" font-weight="700" font-size="13" fill="#25272B">0</text></g>
+        <g id="n1"><circle class="node-circle" cx="180" cy="30" r="18" fill="#fff" stroke="#6B6F76" stroke-width="2"/><text x="180" y="35" text-anchor="middle" font-family="Poppins" font-weight="700" font-size="13" fill="#25272B">1</text></g>
+        <g id="n2"><circle class="node-circle" cx="180" cy="130" r="18" fill="#fff" stroke="#6B6F76" stroke-width="2"/><text x="180" y="135" text-anchor="middle" font-family="Poppins" font-weight="700" font-size="13" fill="#25272B">2</text></g>
+        <g id="n3"><circle class="node-circle" cx="300" cy="50" r="18" fill="#fff" stroke="#6B6F76" stroke-width="2"/><text x="300" y="55" text-anchor="middle" font-family="Poppins" font-weight="700" font-size="13" fill="#25272B">3</text></g>
+        <g id="n4"><circle class="node-circle" cx="300" cy="130" r="18" fill="#fff" stroke="#6B6F76" stroke-width="2"/><text x="300" y="135" text-anchor="middle" font-family="Poppins" font-weight="700" font-size="13" fill="#25272B">4</text></g>
+      </svg>
+      <div class="legend">
+        <span><span class="dot" style="background:#D9D9D2"></span> Not visited</span>
+        <span><span class="dot" style="background:#FF7A33"></span> Visiting now</span>
+        <span><span class="dot" style="background:#1FA97B"></span> Visited</span>
+      </div>
+    </div>
+    <div class="row">
+      <div class="field" style="max-width:140px;"><label>Start Hub</label><input type="number" id="bfsStart" value="0" min="0" max="4"></div>
+      <div class="field" style="align-self:flex-end; flex:0;"><button class="btn" id="bfsRun">Run BFS</button></div>
+    </div>
+    <div class="result" id="bfsResult"><span class="result-empty">Click "Run BFS" to see the visiting order.</span></div>
+  `,
+
+  5: () => `
+    <div class="explain"><b>What this does:</b> Uses Dijkstra's Algorithm to find the fastest (shortest) delivery route from Hub 0 to every other point, based on travel time between connected points.</div>
+    <p class="hint">Travel times between hubs (in minutes). A blank cell means there's no direct road.</p>
+    <table class="simple" id="matrixTable"></table>
+    <div class="btn-row"><button class="btn" id="dijBtn">Find Fastest Routes from Hub 0</button></div>
+    <div class="result" id="dijResult"><span class="result-empty">Click the button to calculate.</span></div>
+  `,
+
+  6: () => `
+    <div class="explain"><b>What this does:</b> Solves the 0/1 Knapsack problem — given a delivery capacity and a list of orders (each with a weight and a profit), it picks the best combination of orders to maximize profit without exceeding capacity.</div>
+    <div class="row">
+      <div class="field" style="max-width:170px;"><label>Delivery Capacity</label><input type="number" id="kCap" value="10"></div>
+      <div class="field" style="max-width:170px;"><label>Number of Orders</label><input type="number" id="kCount" value="4" min="1" max="10"></div>
+      <div class="field" style="align-self:flex-end; flex:0;"><button class="btn secondary" id="kGen">Set Up Orders</button></div>
+    </div>
+    <div class="dyn-rows" id="kRows"></div>
+    <div class="btn-row"><button class="btn" id="kRun">Calculate Maximum Profit</button></div>
+    <div class="result" id="kResult"><span class="result-empty">Set up the orders, then calculate.</span></div>
+  `,
+
+  7: () => `
+    <div class="explain"><b>What this does:</b> A quick snapshot of today's business — how many orders came in, how many were delivered, and overall revenue.</div>
+    <div class="stats">
+      <div class="stat"><p class="stat-label">Total Restaurants</p><p class="stat-num">5</p></div>
+      <div class="stat"><p class="stat-label">Orders Today</p><p class="stat-num orange">124</p></div>
+      <div class="stat"><p class="stat-label">Completed</p><p class="stat-num green">110</p></div>
+      <div class="stat"><p class="stat-label">Pending</p><p class="stat-num">14</p></div>
+      <div class="stat"><p class="stat-label">Revenue</p><p class="stat-num orange">Rs. 24,560</p></div>
+      <div class="stat"><p class="stat-label">Top Food</p><p class="stat-num">Biryani</p></div>
+      <div class="stat"><p class="stat-label">Top Restaurant</p><p class="stat-num green">Pizza Hub</p></div>
+    </div>
+  `,
+
+  8: () => `
+    <div class="explain"><b>What this does:</b> Shows how happy customers are, based on ratings and reviews.</div>
+    <div class="stats">
+      <div class="stat"><p class="stat-label">Average Rating</p><p class="stat-num green">4.6 / 5</p></div>
+      <div class="stat"><p class="stat-label">Positive Reviews</p><p class="stat-num orange">92%</p></div>
+      <div class="stat"><p class="stat-label">Late Deliveries</p><p class="stat-num">8%</p></div>
+      <div class="stat"><p class="stat-label">Returning Customers</p><p class="stat-num">76%</p></div>
+    </div>
+  `,
+
+  9: () => `
+    <div class="explain"><b>What this does:</b> Shows which delivery partners are free to take a new order right now.</div>
+    <table class="simple">
+      <thead><tr><th>ID</th><th>Name</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>101</td><td>Rahul</td><td><span class="status avail">Available</span></td></tr>
+        <tr><td>102</td><td>Priya</td><td><span class="status busy">Delivering</span></td></tr>
+        <tr><td>103</td><td>Arjun</td><td><span class="status avail">Available</span></td></tr>
+      </tbody>
+    </table>
+  `,
+
+  10: () => `
+    <div class="explain"><b>What this does:</b> Shows the busiest times of day, so restaurants and delivery partners know when to expect the most orders.</div>
+    <div class="stats">
+      <div class="stat"><p class="stat-label">12 PM – 2 PM</p><p class="stat-num">45 Orders</p></div>
+      <div class="stat"><p class="stat-label">6 PM – 9 PM</p><p class="stat-num orange">70 Orders</p></div>
+      <div class="stat"><p class="stat-label">Busiest Time</p><p class="stat-num green">Evening</p></div>
+    </div>
+  `,
+
+  11: () => `
+    <div class="explain"><b>What this does:</b> Shows this week's revenue, one bar per day, so trends are easy to spot at a glance.</div>
+    <div id="barsArea"></div>
+  `,
+
+  12: () => `
+    <div class="explain"><b>What this does:</b> Ends the demo — just like choosing "Exit" in the original program.</div>
+    <div class="result" style="text-align:center; padding:24px;">
+      <span class="ok">Thank you for using FoodChain.</span><br>
+      <span class="dim">Smart Delivery, Optimized.</span>
+    </div>
+  `,
+};
+
+function wireUp(id){
+  if(id===1) wireAdd();
+  if(id===2) wireView();
+  if(id===3) wireAnalytics();
+  if(id===4) wireBFS();
+  if(id===5) wireDijkstra();
+  if(id===6) wireKnapsack();
+  if(id===11) wireRevenue();
+}
+
+/* ---- Card 1: Add Restaurant ---- */
+function wireAdd(){
+  document.getElementById('addBtn').addEventListener('click', () => {
+    const idVal = document.getElementById('rId').value;
+    const nameVal = document.getElementById('rName').value.trim();
+    const ratingVal = document.getElementById('rRating').value;
+    const out = document.getElementById('addResult');
+
+    if(idVal==='' || nameVal==='' || ratingVal===''){
+      out.innerHTML = `<span class="dim">Please fill in ID, Name and Rating.</span>`;
+      return;
+    }
+    const id = parseInt(idVal,10);
+    const rating = parseFloat(ratingVal);
+    bst.root = bst.insert(bst.root, new Restaurant(id, nameVal, rating));
+
+    out.innerHTML =
+      `<span class="dim">Added to the tree:</span>\n` +
+      `<span class="hi">${id} — ${esc(nameVal)} (Rating: ${rating})</span>\n\n` +
+      `<span class="ok">Restaurant added successfully.</span>`;
+
+    document.getElementById('rId').value='';
+    document.getElementById('rName').value='';
+    document.getElementById('rRating').value='';
+  });
+  document.getElementById('goView').addEventListener('click', () => toggleCard(2));
+}
+
+/* ---- Card 2: View Restaurants ---- */
+function wireView(){
+  renderView();
+}
+function renderView(){
+  const list = [];
+  bst.inorder(bst.root, list);
+  const area = document.getElementById('viewArea');
+  if(!area) return;
+
+  if(list.length===0){
+    area.innerHTML = `<p class="hint">No restaurants added yet. Open <b>1 — Add Restaurant</b> first.</p>`;
+    return;
+  }
+  area.innerHTML = `
+    <table class="simple">
+      <thead><tr><th>ID</th><th>Name</th><th>Rating</th></tr></thead>
+      <tbody>
+        ${list.map(r => `<tr><td>${r.id}</td><td>${esc(r.name)}</td><td>${r.rating.toFixed(1)} / 5</td></tr>`).join('')}
+      </tbody>
+    </table>
+    <p class="hint">Notice these are sorted by ID automatically — that's the BST doing its job.</p>
+  `;
+}
+// re-render the view card every time it's reopened, since data may have changed
+document.addEventListener('click', (e) => {
+  if(e.target.closest('[data-id="2"]')){
+    setTimeout(renderView, 0);
+  }
+});
+
+/* ---- Card 3: Order Analytics ---- */
+function wireAnalytics(){
+  const rowsWrap = document.getElementById('oaRows');
+  const genRows = () => {
+    const n = Math.max(1, Math.min(14, parseInt(document.getElementById('oaDays').value||'7',10)));
+    const defaults = [12,18,9,21,30,25,17,14,11,19,23,8,16,20];
+    rowsWrap.innerHTML = Array.from({length:n}, (_,i) =>
+      `<div class="dyn-row"><span class="tagnum">Day ${i+1}</span><input type="number" class="oaDayInput" min="0" value="${defaults[i%defaults.length]}"></div>`
+    ).join('');
+  };
+  genRows();
+  document.getElementById('oaGen').addEventListener('click', genRows);
+
+  document.getElementById('oaRun').addEventListener('click', () => {
+    const inputs = Array.from(document.querySelectorAll('.oaDayInput')).map(i => parseInt(i.value||'0',10));
+    const n = inputs.length;
+    const l = parseInt(document.getElementById('oaStart').value,10);
+    const r = parseInt(document.getElementById('oaEnd').value,10);
+    const out = document.getElementById('oaResult');
+
+    if(!n || l<1 || r<1 || l>n || r>n || l>r){
+      out.innerHTML = `<span class="dim">Enter a valid day range between 1 and ${n}.</span>`;
+      return;
+    }
+    const st = new SegmentTree(inputs);
+    const total = st.query(0,0,n-1,l-1,r-1);
+    out.innerHTML =
+      `<span class="dim">Orders per day:</span> ${inputs.join(', ')}\n` +
+      `<span class="dim">Range:</span> Day ${l} to Day ${r}\n\n` +
+      `<span class="ok">Total Orders = ${total}</span>`;
+  });
+}
+
+/* ---- Card 4: Delivery Network BFS ---- */
+function resetNet(){
+  for(let i=0;i<5;i++){
+    const c = document.querySelector(`#n${i} circle`);
+    if(c){ c.setAttribute('fill','#fff'); c.setAttribute('stroke','#6B6F76'); }
+  }
+}
+function wireBFS(){
+  document.getElementById('bfsRun').addEventListener('click', () => {
+    const start = Math.max(0, Math.min(4, parseInt(document.getElementById('bfsStart').value||'0',10)));
+    const order = graph.BFS(start);
+    const out = document.getElementById('bfsResult');
+    resetNet();
+    out.innerHTML = `<span class="dim">Visiting order:</span> <span class="hi" id="bfsLive"></span>`;
+    const live = document.getElementById('bfsLive');
+
+    order.forEach((node, idx) => {
+      setTimeout(() => {
+        const c = document.querySelector(`#n${node} circle`);
+        if(c){ c.setAttribute('fill','#FF7A33'); c.setAttribute('stroke','#FF7A33'); }
+        live.textContent = order.slice(0,idx+1).join(' → ');
+        if(idx===order.length-1){
+          setTimeout(() => {
+            order.forEach(n => {
+              const cc = document.querySelector(`#n${n} circle`);
+              if(cc){ cc.setAttribute('fill','#1FA97B'); cc.setAttribute('stroke','#1FA97B'); }
+            });
+          }, 250);
+        }
+      }, idx*420);
+    });
+  });
+}
+
+/* ---- Card 5: Dijkstra ---- */
+function wireDijkstra(){
+  const table = document.getElementById('matrixTable');
+  table.innerHTML = `
+    <thead><tr><th></th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead>
+    <tbody>
+      ${DIJKSTRA_MATRIX.map((row,i) => `<tr><th>${i}</th>${row.map(v => `<td>${v===0?'—':v}</td>`).join('')}</tr>`).join('')}
+    </tbody>
+  `;
+  document.getElementById('dijBtn').addEventListener('click', () => {
+    const d = new Dijkstra();
+    const dist = d.shortestPath(DIJKSTRA_MATRIX, 0);
+    const out = document.getElementById('dijResult');
+    out.innerHTML = `<span class="dim">Fastest route time from Hub 0:</span>\n` +
+      dist.map((v,i) => `Hub 0 → Hub ${i} = <span class="hi">${v} min</span>`).join('\n');
+  });
+}
+
+/* ---- Card 6: Knapsack ---- */
+function wireKnapsack(){
+  const wrap = document.getElementById('kRows');
+  const genRows = () => {
+    const m = Math.max(1, Math.min(10, parseInt(document.getElementById('kCount').value||'4',10)));
+    const defWt  = [2,3,4,5,3,2,6,1,4,5];
+    const defVal = [400,500,650,800,300,250,900,150,600,700];
+    wrap.innerHTML = Array.from({length:m}, (_,i) => `
+      <div class="dyn-row">
+        <span class="tagnum">Order ${i+1}</span>
+        <input type="number" class="kWt" min="1" value="${defWt[i%defWt.length]}" placeholder="Weight">
+        <input type="number" class="kVal" min="0" value="${defVal[i%defVal.length]}" placeholder="Profit">
+      </div>
+    `).join('');
+  };
+  genRows();
+  document.getElementById('kGen').addEventListener('click', genRows);
+
+  document.getElementById('kRun').addEventListener('click', () => {
+    const W = parseInt(document.getElementById('kCap').value||'0',10);
+    const wt = Array.from(document.querySelectorAll('.kWt')).map(i => parseInt(i.value||'0',10));
+    const val = Array.from(document.querySelectorAll('.kVal')).map(i => parseInt(i.value||'0',10));
+    const k = new ZeroOneKnapsack();
+    const profit = k.knapsack(W, wt, val, wt.length);
+    const out = document.getElementById('kResult');
+    out.innerHTML =
+      `<span class="dim">Capacity:</span> ${W}\n` +
+      `<span class="dim">Orders (weight, profit):</span> ${wt.map((w,i)=>`(${w}, ${val[i]})`).join(', ')}\n\n` +
+      `<span class="ok">Maximum Profit = Rs. ${profit}</span>`;
+  });
+}
+
+/* ---- Card 11: Revenue bars ---- */
+const REVENUE = [
+  {day:'Mon', amount:3000}, {day:'Tue', amount:4200}, {day:'Wed', amount:2800},
+  {day:'Thu', amount:5000}, {day:'Fri', amount:6200}, {day:'Sat', amount:7500}, {day:'Sun', amount:6800},
+];
+function wireRevenue(){
+  const area = document.getElementById('barsArea');
+  const max = Math.max(...REVENUE.map(r=>r.amount));
+  area.innerHTML = REVENUE.map(r => `
+    <div class="bar-line">
+      <span class="bar-day">${r.day}</span>
+      <div class="bar-track"><div class="bar-fill" data-pct="${(r.amount/max*100).toFixed(1)}"></div></div>
+      <span class="bar-amt">Rs. ${r.amount}</span>
+    </div>
+  `).join('');
+  requestAnimationFrame(() => {
+    area.querySelectorAll('.bar-fill').forEach(el => {
+      const pct = el.dataset.pct;
+      requestAnimationFrame(() => { el.style.width = pct + '%'; });
+    });
+  });
+}
+
+/* ---- init ---- */
+buildCards();
+toggleCard(1);
+</script>
+</body>
+</html>
